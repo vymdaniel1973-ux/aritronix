@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aritronix - Tienda Tecnológica</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}" />
+</head>
+<body>
+    <header class="header">
+        <div class="logo">Aritronix</div>
+        <nav class="nav">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#ofertas">Ofertas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>Bienvenido a Aritronix</h1>
+        <p>La mejor tecnología al mejor precio.</p>
+        <button class="btn">Ver Catálogo</button>
+    </section>
+
+  <section id="catalogo" class="catalogo">
+  <h2>Catálogo</h2>
+  <div class="grid">
+    <div class="product-card" th:each="producto : ${productos}">
+      <img th:src="@{'/images/' + ${producto.imagen}}" th:alt="${producto.nombre}" />
+      <h3 th:text="${producto.nombre}">Auriculares Gamer</h3>
+      <p class="precio" th:text="'$' + ${#numbers.formatInteger(producto.precio, 3, 'POINT')}">$79.000</p>
+      <button class="btn">Agregar</button>
+    </div>
+  </div>
+</section>
+
+    <section id="ofertas" class="ofertas">
+        <h2>Ofertas Especiales</h2>
+        <p>Pronto disponibles.</p>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <p> 2025 Aritronix - Todos los derechos reservados.</p>
+    </footer>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
